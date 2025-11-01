@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee List</title>
+  <style>
+    body {
+      font-family:sans-serif;
+      background-color: rgb(240, 244, 248);
+      margin: 50px;
+    }
+    h2 {
+      text-align: center;
+      color: rgb(51, 51, 51);
+    }
+    .form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      margin-left: 35%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0);
+    }
+    input {
+        height:40px;
+      width: 90%;
+      padding: 8px;
+      margin: 8px ;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 3%;
+      
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 80%;
+      margin-left:10%  ;
+      margin-top: 2%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid rgb(204, 204, 204);
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    .action {
+      margin-right:   5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Employee Details</h2>
+
+  <div class="form">
+    <input type="text" id="name" placeholder="Enter Name">
+     <input type="text" id="age" placeholder="Enter Age">
+     <input type="text" id="sal" placeholder="Enter Salary">
+      <input type="text" id="dept" placeholder="Enter Department">
+    <button id="submit" onclick="addData()">Add</button>
+  </div>
+<div>
+  <table id="data">
+    <thead>
+      <tr>
+        <th>Employee Name</th>
+        <th>Age</th>
+        <th>Salary</th>
+        <th>Department</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+  </table>
+  </div>
+
+  <script>
+    let Row = null;
+
+    function addData() {
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+      let salary = document.getElementById("sal").value;
+      let dept = document.getElementById("dept").value;
+
+
+      if (!name||!salary||!age||!dept) {
+        alert("Please fill in all fields");
+        return;
+      }
+
+      if (Row == null) {
+        
+        let table = document.getElementById("data")
+        let newrow = table.insertRow();
+
+        let cell1 = newrow.insertCell(0);
+        let cell2 = newrow.insertCell(1);
+        let cell3 = newrow.insertCell(2);
+        let cell4 = newrow.insertCell(3);
+        let cell5 = newrow.insertCell(4);
+        let cell6 = newrow.insertCell(5);
+
+        cell1.innerHTML = name;
+        cell2.innerHTML = age;
+        cell3.innerHTML = salary;
+        cell4.innerHTML = dept;
+        cell5.innerHTML = `
+          <button class="action" onclick="edit(this)">Edit</button>
+          <button class="action" onclick="deleted(this)">Delete</button>
+        `;
+      } else {
+        Row.cells[0].innerHTML = name;
+        Row.cells[1].innerHTML = age;
+        Row.cells[2].innerHTML = salary;
+        Row.cells[3].innerHTML = dept;
+        Row = null;
+        document.getElementById("submit").innerText = "Add";
+      }
+
+      clearForm();
+    }
+
+    
+    function edit(button) {
+      Row = button.parentElement.parentElement; 
+      document.getElementById("name").value = Row.cells[0].innerHTML;
+      document.getElementById("age").value = Row.cells[1].innerHTML;
+      document.getElementById("sal").value = Row.cells[2].innerHTML;
+      document.getElementById("dept").value = Row.cells[3].innerHTML;
+      document.getElementById("submit").innerText = "Update";
+    }
+
+    
+    function deleted(button) {
+      if (confirm("Are you sure you want to delete this record?")) {
+         Row = button.parentElement.parentElement;
+        document.getElementById("data").deleteRow(Row.rowIndex);
+      }
+    }
+
+  
+    function clearForm() {
+
+      document.getElementById("name").value = "";
+      document.getElementById("age").value = "";
+      document.getElementById("sal").value = "";
+      document.getElementById("dept").value ="";
+    }
+  </script>
+</body>
+</html>

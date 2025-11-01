@@ -1,0 +1,71 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+ <style>
+    form {
+      background-color: rgb(255, 255, 255);
+      width: 600px;
+      margin: 80px auto;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid rgb(204, 204, 204);
+      border-radius: 5px;
+      font-size: 14px;
+    }
+   
+
+    input:focus {
+      border-color: rgb(74, 144, 226);
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      background-color: rgb(74, 144, 226);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background-color: rgb(53, 122, 200);
+    }
+ </style>
+</head>
+<body>
+     <section id="formsec">
+    <h1 style="text-align: center;  margin-top: 5%;">Contact Form</h1>
+  <form id="form">
+    <label for="name">Name</label>
+    <input type="text" id="name">
+
+    <label for="email">Email</label>
+    <input type="email" id="email">
+
+    <label for="msg">Message</label>
+    <input style="height: 100px;" type="textarea" name="" id="msg">
+    <button type="submit" onclick="Validation()">Submit</button>
+  </form>
+</section>
+<script src="./script.js"></script>
+</body>
+</html>
